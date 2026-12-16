@@ -1,0 +1,545 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURELIA — Curated Living & Objects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <div class="frame-container header-inner">
+      <a href="#home" class="brand-logo" data-route="home">AURELIA<span>.</span></a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#home" class="nav-link active" data-route="home">Home</a>
+        <a href="#shop" class="nav-link" data-route="shop">Shop</a>
+        <a href="#manage" class="nav-link" data-route="manage">Manage</a>
+        <a href="#about" class="nav-link" data-route="about">About Us</a>
+        <a href="#orders" class="nav-link" data-route="orders">Orders</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Light and Dark Theme" title="Toggle Theme">
+          <span class="theme-icon-light" aria-hidden="true">☀</span>
+          <span class="theme-icon-dark" aria-hidden="true">☾</span>
+        </button>
+
+        <a href="#cart" class="cart-btn" data-route="cart" aria-label="Shopping Cart">
+          <span>Cart</span>
+          <span id="cartBadge" class="cart-badge">0</span>
+        </a>
+
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="mobile-nav">
+      <a href="#home" class="nav-link" data-route="home">Home</a>
+      <a href="#shop" class="nav-link" data-route="shop">Shop</a>
+      <a href="#manage" class="nav-link" data-route="manage">Manage</a>
+      <a href="#about" class="nav-link" data-route="about">About Us</a>
+      <a href="#orders" class="nav-link" data-route="orders">Orders</a>
+      <a href="#cart" class="nav-link" data-route="cart">Cart</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         PAGE 1: LANDING PAGE (FIGMA REFERENCE FRAME — LIGHT/DARK)
+    ========================================================== -->
+    <section id="page-home" class="page-section active">
+      <div class="figma-frame">
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+          <div class="frame-container hero-grid">
+            <div class="hero-content">
+              <p class="eyebrow">CURATED LIVING COLLECTION 2026</p>
+              <h1 class="hero-title">Timeless Objects for Elevated Everyday Spaces</h1>
+              <p class="hero-subtitle">
+                Discover handcrafted furniture, architectural lighting, and artisanal home pieces designed to bring calm permanence to modern interiors.
+              </p>
+              <div class="hero-cta-group">
+                <a href="#shop" class="btn btn-primary" data-route="shop">Explore Collection</a>
+                <a href="#about" class="btn btn-outline" data-route="about">Our Craft</a>
+              </div>
+
+              <div class="hero-metrics">
+                <div class="metric-item">
+                  <strong>450+</strong>
+                  <span>Curated Pieces</span>
+                </div>
+                <div class="metric-item">
+                  <strong>38</strong>
+                  <span>Master Artisans</span>
+                </div>
+                <div class="metric-item">
+                  <strong>4.9/5</strong>
+                  <span>Client Rating</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <div class="hero-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80"
+                  alt="Minimalist luxury living room interior"
+                  class="hero-img"
+                />
+                <div class="hero-floating-card">
+                  <span class="floating-label">Featured Piece</span>
+                  <strong>Solis Travertine Lounge</strong>
+                  <span class="floating-price">$1,890</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS (LOADED FROM API) -->
+        <section class="landing-block">
+          <div class="frame-container">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">SIGNATURE SELECTION</p>
+                <h2 class="section-title">Featured Editions</h2>
+              </div>
+              <a href="#shop" class="text-link" data-route="shop">View All Products →</a>
+            </div>
+
+            <div id="featuredProductsGrid" class="cards-grid-4"></div>
+          </div>
+        </section>
+
+        <!-- CURATED CATEGORIES -->
+        <section class="landing-block alt-surface">
+          <div class="frame-container">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">SHOP BY SPACE</p>
+                <h2 class="section-title">Curated Categories</h2>
+              </div>
+            </div>
+
+            <div class="category-grid">
+              <article class="category-card" data-route="shop" data-category="Furniture">
+                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80" alt="Furniture category" />
+                <div class="category-overlay">
+                  <h3>Furniture</h3>
+                  <span>Seating & Tables</span>
+                </div>
+              </article>
+              <article class="category-card" data-route="shop" data-category="Lighting">
+                <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80" alt="Lighting category" />
+                <div class="category-overlay">
+                  <h3>Lighting</h3>
+                  <span>Architectural Lamps</span>
+                </div>
+              </article>
+              <article class="category-card" data-route="shop" data-category="Decor">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80" alt="Decor category" />
+                <div class="category-overlay">
+                  <h3>Decor</h3>
+                  <span>Ceramics & Objects</span>
+                </div>
+              </article>
+              <article class="category-card" data-route="shop" data-category="Textiles">
+                <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80" alt="Textiles category" />
+                <div class="category-overlay">
+                  <h3>Textiles</h3>
+                  <span>Linen & Wool</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- VALUE PROPOSITION / PILLARS -->
+        <section class="landing-block">
+          <div class="frame-container">
+            <div class="section-header centered">
+              <p class="eyebrow">THE AURELIA STANDARD</p>
+              <h2 class="section-title">Designed for Longevity</h2>
+            </div>
+
+            <div class="pillars-grid">
+              <div class="pillar-card">
+                <span class="pillar-num">01</span>
+                <h3>Sustainably Sourced</h3>
+                <p>FSC-certified European oak, natural Italian travertine, and organic unbleached Belgian linen.</p>
+              </div>
+              <div class="pillar-card">
+                <span class="pillar-num">02</span>
+                <h3>White-Glove Delivery</h3>
+                <p>Insured room-of-choice placement and packaging removal on all major furniture pieces.</p>
+              </div>
+              <div class="pillar-card">
+                <span class="pillar-num">03</span>
+                <h3>10-Year Craft Warranty</h3>
+                <p>Every joinery, finish, and electrical component is backed by our decade-long structural guarantee.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="landing-block alt-surface">
+          <div class="frame-container">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">CLIENT STORIES</p>
+                <h2 class="section-title">Trusted by Architects & Collectors</h2>
+              </div>
+            </div>
+
+            <div class="testimonials-grid">
+              <blockquote class="testimonial-card">
+                <p>“The travertine coffee table transformed our entire living room. The finish and weight feel truly gallery-grade.”</p>
+                <footer>
+                  <strong>Nadia Mansour</strong>
+                  <span>Interior Architect, Cairo</span>
+                </footer>
+              </blockquote>
+              <blockquote class="testimonial-card">
+                <p>“Ordering online for high-end lighting is usually stressful, but Aurelia’s specifications and packaging were flawless.”</p>
+                <footer>
+                  <strong>Karim El-Sayed</strong>
+                  <span>Studio Director, Alexandria</span>
+                </footer>
+              </blockquote>
+              <blockquote class="testimonial-card">
+                <p>“Every piece feels intentional. Both the oak dining chairs and linen throws exceeded our expectations.”</p>
+                <footer>
+                  <strong>Layla Hassan</strong>
+                  <span>Homeowner, Dubai</span>
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+        </section>
+
+        <!-- NEWSLETTER CTA -->
+        <section class="landing-block">
+          <div class="frame-container">
+            <div class="newsletter-banner">
+              <div class="newsletter-copy">
+                <p class="eyebrow">PRIVATE ACCESS</p>
+                <h2>Join the Aurelia Journal</h2>
+                <p>Receive early access to limited seasonal drops and new architectural pieces.</p>
+              </div>
+              <form id="newsletterForm" class="newsletter-form">
+                <input id="newsletterEmail" type="email" placeholder="Enter your email address" required />
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: SHOP / CATALOG PAGE (API + CATEGORY FILTER)
+    ========================================================== -->
+    <section id="page-shop" class="page-section">
+      <div class="frame-container page-pad">
+        <div class="page-banner">
+          <p class="eyebrow">FULL CATALOG</p>
+          <h1>Shop All Objects</h1>
+          <p>Explore our complete collection of handcrafted furniture, lighting, decor, and textiles.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" id="categoryFilterBar">
+            <button type="button" class="filter-pill active" data-filter-cat="All">All</button>
+            <button type="button" class="filter-pill" data-filter-cat="Furniture">Furniture</button>
+            <button type="button" class="filter-pill" data-filter-cat="Lighting">Lighting</button>
+            <button type="button" class="filter-pill" data-filter-cat="Decor">Decor</button>
+            <button type="button" class="filter-pill" data-filter-cat="Textiles">Textiles</button>
+          </div>
+          <p id="shopResultCount" class="result-count"></p>
+        </div>
+
+        <div id="shopProductsGrid" class="cards-grid-4"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: PRODUCT DETAILS PAGE (LOADED BY ID FROM API)
+    ========================================================== -->
+    <section id="page-product" class="page-section">
+      <div class="frame-container page-pad">
+        <button type="button" class="back-btn" data-route="shop">← Back to Shop</button>
+        <div id="productDetailContainer" class="product-detail-layout"></div>
+
+        <div class="related-block">
+          <h2 class="section-title">You May Also Like</h2>
+          <div id="relatedProductsGrid" class="cards-grid-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 4: MANAGE CATALOG PAGE (ADD, EDIT & DELETE PRODUCTS)
+    ========================================================== -->
+    <section id="page-manage" class="page-section">
+      <div class="frame-container page-pad">
+        <div class="page-banner">
+          <p class="eyebrow">CURATOR STUDIO</p>
+          <h1>Manage Catalog</h1>
+          <p>Add new pieces, update pricing or specifications, or remove objects from the permanent database.</p>
+        </div>
+
+        <div class="manage-layout">
+          <aside class="manage-form-panel">
+            <h2 id="manageFormTitle">Add New Object</h2>
+            <form id="manageProductForm" class="manage-form">
+              <input type="hidden" id="manageProductId" />
+
+              <label>
+                <span>Object Name *</span>
+                <input id="manageName" type="text" placeholder="e.g. Travertine Side Table" required />
+              </label>
+
+              <div class="form-row-2">
+                <label>
+                  <span>Category *</span>
+                  <select id="manageCategory" required>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Lighting">Lighting</option>
+                    <option value="Decor">Decor</option>
+                    <option value="Textiles">Textiles</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span>Price (USD) *</span>
+                  <input id="managePrice" type="number" min="1" step="0.01" placeholder="450" required />
+                </label>
+              </div>
+
+              <div class="form-row-2">
+                <label>
+                  <span>Badge Tag</span>
+                  <input id="manageTag" type="text" placeholder="New Arrival" value="Featured" />
+                </label>
+
+                <label>
+                  <span>Rating (0–5)</span>
+                  <input id="manageRating" type="number" min="0" max="5" step="0.1" value="4.8" />
+                </label>
+              </div>
+
+              <label>
+                <span>Material *</span>
+                <input id="manageMaterial" type="text" placeholder="e.g. Solid White Oak & Linen" required />
+              </label>
+
+              <div class="form-row-2">
+                <label>
+                  <span>Dimensions *</span>
+                  <input id="manageDimensions" type="text" placeholder="e.g. 60 × 60 × 45 cm" required />
+                </label>
+
+                <label>
+                  <span>Lead Time</span>
+                  <input id="manageLeadTime" type="text" placeholder="3–5 Business Days" value="3–5 Business Days" />
+                </label>
+              </div>
+
+              <label>
+                <span>Image URL *</span>
+                <input id="manageImage" type="url" placeholder="https://images.unsplash.com/..." required />
+              </label>
+
+              <label>
+                <span>Description *</span>
+                <textarea id="manageDescription" rows="3" placeholder="Architectural details and craftsmanship notes..." required></textarea>
+              </label>
+
+              <div class="manage-form-actions">
+                <button type="submit" id="manageSubmitBtn" class="btn btn-primary full-width">Add Product</button>
+                <button type="button" id="manageCancelEditBtn" class="btn btn-outline full-width" style="display: none;">Cancel Edit</button>
+              </div>
+            </form>
+          </aside>
+
+          <div class="manage-list-panel">
+            <div class="orders-header">
+              <h2>Catalog Inventory</h2>
+              <span id="manageCountBadge" class="status-pill">0 Objects</span>
+            </div>
+            <div id="manageProductsList" class="manage-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 5: CART & GUEST CHECKOUT PAGE (POST /api/orders)
+    ========================================================== -->
+    <section id="page-cart" class="page-section">
+      <div class="frame-container page-pad">
+        <div class="page-banner">
+          <p class="eyebrow">GUEST CHECKOUT</p>
+          <h1>Shopping Cart & Checkout</h1>
+          <p>Order directly as a guest — saved permanently to our database.</p>
+        </div>
+
+        <div class="cart-layout">
+          <div class="cart-items-panel">
+            <div id="cartItemsContainer"></div>
+          </div>
+
+          <aside class="cart-summary-panel">
+            <h2>Order Summary</h2>
+
+            <div class="summary-lines">
+              <div class="summary-line">
+                <span>Subtotal</span>
+                <strong id="summarySubtotal">$0.00</strong>
+              </div>
+              <div class="summary-line total">
+                <span>Total</span>
+                <strong id="summaryTotal">$0.00</strong>
+              </div>
+            </div>
+
+            <form id="checkoutForm" class="checkout-form">
+              <h3>Guest Shipping Details</h3>
+              <input id="checkoutName" type="text" placeholder="Full Name" required />
+              <input id="checkoutEmail" type="email" placeholder="Email Address" required />
+              <input id="checkoutAddress" type="text" placeholder="Street Address, City" required />
+              <select id="checkoutPayment" required>
+                <option value="Credit / Debit Card">Credit / Debit Card</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+              </select>
+              <button type="submit" class="btn btn-primary full-width">Place Guest Order</button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 6: ABOUT US PAGE
+    ========================================================== -->
+    <section id="page-about" class="page-section">
+      <div class="frame-container page-pad">
+        <div class="page-banner">
+          <p class="eyebrow">OUR STORY</p>
+          <h1>Quiet Craft, Built to Endure</h1>
+          <p>
+            Founded in Alexandria in 2026, Aurelia bridges Mediterranean architectural warmth with contemporary minimalist design.
+          </p>
+        </div>
+
+        <div class="about-story-grid">
+          <img
+            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80"
+            alt="Aurelia design studio"
+            class="about-hero-img"
+          />
+          <div class="about-story-text">
+            <h2>Material Honesty First</h2>
+            <p>
+              We partner directly with small-batch workshops and independent ceramicists so every object carries the tactile signature of human craft rather than mass production.
+            </p>
+            <p>
+              From raw travertine slabs to hand-oiled walnut joinery, our catalog is intentionally compact—every item must earn its place through utility, proportion, and permanence.
+            </p>
+            <div class="about-stats">
+              <div><strong>100%</strong><span>Traceable Materials</span></div>
+              <div><strong>14</strong><span>Partner Workshops</span></div>
+              <div><strong>0</strong><span>Middlemen Markups</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-section">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">THE PEOPLE BEHIND AURELIA</p>
+              <h2 class="section-title">Project Team</h2>
+            </div>
+          </div>
+          <div class="team-grid">
+            <div class="team-grid">
+            <div class="team-card"><h3>Hassan Ahmed</h3><span>Shop Catalog & Filtering API</span></div>
+            <div class="team-card"><h3>Marwan mahmoud</h3><span>Landing Page & Figma Fidelity</span></div>
+            <div class="team-card"><h3>Yehia mohamed</h3><span>Product Details & Single-Item API</span></div>
+            <div class="team-card"><h3>Farouk elsayed</h3><span>Database Models, Seeding & Server Setup</span></div>
+            <div class="team-card"><h3>Karim Mohamed</h3><span>Manage Catalog (Full CRUD)</span></div>
+            <div class="team-card"><h3>mohamed Arafa</h3><span>Shopping Cart & Guest Checkout</span></div>
+            <div class="team-card"><h3>Karim Elsayed</h3><span>Orders History, Theme System, Routing & Docs</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 7: ORDERS ORDERED (GET /api/orders)
+    ========================================================== -->
+    <section id="page-orders" class="page-section">
+      <div class="frame-container page-pad">
+        <div class="page-banner">
+          <p class="eyebrow">ORDER HISTORY</p>
+          <h1>Orders Ordered</h1>
+          <p>Review all guest orders persisted in the database.</p>
+        </div>
+
+        <div class="orders-card">
+          <div class="orders-header">
+            <h2>Your Placed Orders</h2>
+            <span id="ordersCountBadge" class="status-pill">0 Orders</span>
+          </div>
+          <div id="ordersList" class="orders-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="frame-container footer-grid">
+      <div>
+        <a href="#home" class="brand-logo" data-route="home">AURELIA<span>.</span></a>
+        <p class="footer-desc">Curated architectural furniture, lighting, and objects for serene living spaces.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#home" data-route="home">Home</a></li>
+          <li><a href="#shop" data-route="shop">Shop All</a></li>
+          <li><a href="#manage" data-route="manage">Manage Catalog</a></li>
+          <li><a href="#about" data-route="about">About Us</a></li>
+          <li><a href="#orders" data-route="orders">Orders</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Client Care</h4>
+        <ul class="footer-links">
+          <li><a href="#cart" data-route="cart">Shopping Cart</a></li>
+          <li><span>White-Glove Shipping</span></li>
+          <li><span>10-Year Warranty</span></li>
+          <li><span>Alexandria, Egypt</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="frame-container footer-bottom">
+      <p>© 2026 Aurelia Curated Living. Built with HTML, CSS, JavaScript, Node.js, Express & MongoDB.</p>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
